@@ -56,160 +56,306 @@ p.subtitle {
   font-size: 1.1rem;
 }
 
-.controls {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.5rem;
+.error-message {
+  color: #ef4444;
+  text-align: center;
   margin-bottom: 2rem;
+  padding: 1rem;
+  background: rgba(239, 68, 68, 0.1);
+  border-radius: 12px;
+  border: 1px solid rgba(239, 68, 68, 0.2);
   width: 100%;
   max-width: 600px;
   margin-left: auto;
   margin-right: auto;
 }
 
-.input-group {
+.controls {
+  background: rgba(30, 41, 59, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 2.5rem;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 3.5rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
   width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.input-group {
+  margin-bottom: 2rem;
+  width: 100%;
 }
 
 .input-group label {
-  font-size: 0.9rem;
+  display: block;
+  margin-bottom: 0.75rem;
+  color: #94a3b8;
   font-weight: 600;
-  color: var(--text-muted);
-  margin-left: 0.25rem;
+  font-size: 0.9rem;
 }
 
 textarea {
   width: 100%;
-  background: var(--card-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--glass-border);
-  border-radius: 0.75rem;
-  padding: 1rem;
-  color: var(--text);
-  font-family: inherit;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 1.25rem;
+  color: white;
+  font-family: 'Fira Code', monospace;
   font-size: 1rem;
   resize: vertical;
-  transition: all 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   outline: none;
 }
 
 textarea:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+  border-color: #6366f1;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
   background: rgba(30, 41, 59, 0.9);
 }
 
-button {
-  background: var(--primary);
-  color: white;
-  border: none;
-  padding: 0.75rem 1.5rem;
-  border-radius: 0.5rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+.selection-area {
+  margin-bottom: 2rem;
+  width: 100%;
 }
 
-button:hover {
+.selection-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.selection-header label {
+  color: #94a3b8;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.selection-toggles {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.text-link {
+  background: none;
+  border: none;
+  color: #6366f1;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s ease;
+  box-shadow: none;
+}
+
+.text-link:hover:not(:disabled) {
+  color: #818cf8;
+  transform: none;
+  filter: none;
+}
+
+.text-link:disabled {
+  color: #475569;
+}
+
+.divider {
+  color: #334155;
+  font-size: 0.8rem;
+}
+
+.model-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.chip {
+  background: rgba(15, 23, 42, 0.6);
+  color: #94a3b8;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.6rem 1.25rem;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: none;
+}
+
+.chip:hover:not(:disabled) {
+  background: rgba(30, 41, 59, 0.8);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: white;
   transform: translateY(-2px);
+}
+
+.chip.active {
+  background: rgba(99, 102, 241, 0.1);
+  color: #818cf8;
+  border-color: #6366f1;
+  box-shadow: 0 0 15px rgba(99, 102, 241, 0.2);
+}
+
+.chip.active:hover:not(:disabled) {
+  background: rgba(99, 102, 241, 0.2);
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 4rem 2rem;
+  background: rgba(30, 41, 59, 0.2);
+  border: 2px dashed rgba(255, 255, 255, 0.05);
+  border-radius: 28px;
+  color: #64748b;
+  font-style: italic;
+}
+
+.main-button {
+  background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+  color: white;
+  border: none;
+  padding: 0 2rem;
+  height: 52px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+  box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.3);
+}
+
+.main-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 25px -5px rgba(99, 102, 241, 0.4);
   filter: brightness(1.1);
 }
 
-button:active {
-  transform: translateY(0);
-}
-
-button:disabled {
+.main-button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+  transform: none;
 }
 
+/* Grid & Cards */
 .comparison-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 2.5rem;
 }
 
 .model-card {
-  background: var(--card-bg);
+  background: rgba(30, 41, 59, 0.4);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--glass-border);
-  border-radius: 1rem;
-  padding: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 28px;
+  padding: 2rem;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: fadeIn 0.6s ease backwards;
+}
+
+.model-card:hover {
+  background: rgba(30, 41, 59, 0.6);
+  border-color: rgba(99, 102, 241, 0.3);
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.4);
 }
 
 .model-header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid var(--glass-border);
-  padding-bottom: 1rem;
+  align-items: flex-start;
+  margin-bottom: 1.25rem;
+}
+
+.model-title-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
 .model-name {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #c084fc;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: white;
+  line-height: 1.2;
 }
 
 .model-badge {
-  background: rgba(99, 102, 241, 0.2);
-  color: #818cf8;
-  padding: 0.25rem 0.75rem;
-  border-radius: 9999px;
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: 0.7rem;
+  font-weight: 700;
   text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.35rem 0.85rem;
+  background: rgba(99, 102, 241, 0.15);
+  color: #818cf8;
+  border-radius: 100px;
+  width: fit-content;
+  border: 1px solid rgba(99, 102, 241, 0.2);
+}
+
+.model-desc {
+  font-size: 0.9rem;
+  color: #94a3b8;
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+.mini-button {
+  background: rgba(168, 85, 247, 0.1);
+  color: #c084fc;
+  border: 1px solid rgba(168, 85, 247, 0.2);
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mini-button:hover:not(:disabled) {
+  background: #a855f7;
+  color: white;
+  transform: scale(1.05);
 }
 
 .output-area {
-  background: rgba(15, 23, 42, 0.5);
-  border-radius: 0.5rem;
-  padding: 1rem;
-  font-family: 'Fira Code', 'Courier New', monospace;
+  flex: 1;
+  background: rgba(15, 23, 42, 0.8);
+  border-radius: 16px;
+  padding: 1.5rem;
+  font-family: 'Fira Code', monospace;
   font-size: 0.95rem;
-  line-height: 1.6;
-  min-height: 300px;
-  max-height: 500px;
-  overflow-y: auto;
+  line-height: 1.7;
   white-space: pre-wrap;
   color: #e2e8f0;
-}
-
-.output-area::-webkit-scrollbar {
-  width: 6px;
-}
-
-.output-area::-webkit-scrollbar-thumb {
-  background: var(--glass-border);
-  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  min-height: 250px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(20px);
   }
 
   to {
     opacity: 1;
     transform: translateY(0);
   }
-}
-
-.model-card {
-  animation: fadeIn 0.5s ease backwards;
 }
 
 .model-card:nth-child(1) {
@@ -222,4 +368,16 @@ button:disabled {
 
 .model-card:nth-child(3) {
   animation-delay: 0.3s;
+}
+
+.model-card:nth-child(4) {
+  animation-delay: 0.4s;
+}
+
+.model-card:nth-child(5) {
+  animation-delay: 0.5s;
+}
+
+.model-card:nth-child(6) {
+  animation-delay: 0.6s;
 }
