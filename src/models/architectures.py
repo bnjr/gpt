@@ -4,6 +4,14 @@ from torch.nn import functional as F
 from .components import Head, MultiHeadAttention, FeedForward, Block
 
 class BigramModel(nn.Module):
+    @staticmethod
+    def get_metadata():
+        return {
+            "display_name": "Bigram Baseline",
+            "description": "Uses a simple lookup table. Can only see the current character.",
+            "badge": "Base"
+        }
+
     def __init__(self, vocab_size):
         super().__init__()
         self.token_embedding_table = nn.Embedding(vocab_size, vocab_size)
@@ -27,6 +35,14 @@ class BigramModel(nn.Module):
         return idx
 
 class AttentionModel(nn.Module):
+    @staticmethod
+    def get_metadata():
+        return {
+            "display_name": "Self-Attention (1 Head)",
+            "description": "Introduces communication between characters using 1 Head.",
+            "badge": "Step"
+        }
+
     def __init__(self, vocab_size, n_embd, block_size, device='cpu'):
         super().__init__()
         self.token_embedding_table = nn.Embedding(vocab_size, n_embd)
@@ -56,6 +72,14 @@ class AttentionModel(nn.Module):
         return idx
 
 class MultiHeadModel(nn.Module):
+    @staticmethod
+    def get_metadata():
+        return {
+            "display_name": "Multi-Head Attention",
+            "description": "Multiple heads allow the model to focus on different parts of the sequence simultaneously.",
+            "badge": "Step"
+        }
+
     def __init__(self, vocab_size, n_embd, n_head, block_size, device='cpu'):
         super().__init__()
         self.token_embedding_table = nn.Embedding(vocab_size, n_embd)
@@ -86,6 +110,14 @@ class MultiHeadModel(nn.Module):
         return idx
 
 class FFNModel(nn.Module):
+    @staticmethod
+    def get_metadata():
+        return {
+            "display_name": "Feed-Forward Network",
+            "description": "Adds a position-wise feed-forward network after the attention layer.",
+            "badge": "Step"
+        }
+
     def __init__(self, vocab_size, n_embd, n_head, block_size, device='cpu'):
         super().__init__()
         self.token_embedding_table = nn.Embedding(vocab_size, n_embd)
@@ -118,6 +150,14 @@ class FFNModel(nn.Module):
         return idx
 
 class BlockModel(nn.Module):
+    @staticmethod
+    def get_metadata():
+        return {
+            "display_name": "Transformer Block",
+            "description": "A complete Transformer block with attention and feed-forward layers.",
+            "badge": "Step"
+        }
+
     def __init__(self, vocab_size, n_embd, n_head, block_size, device='cpu'):
         super().__init__()
         self.token_embedding_table = nn.Embedding(vocab_size, n_embd)
@@ -150,6 +190,14 @@ class BlockModel(nn.Module):
         return idx
 
 class FinalGPT(nn.Module):
+    @staticmethod
+    def get_metadata():
+        return {
+            "display_name": "Full GPT (10.8M Params)",
+            "description": "The full transformer block stack with Multi-Head Attention and depth.",
+            "badge": "Final"
+        }
+
     def __init__(self, vocab_size, n_embd, n_head, n_layer, block_size, device='cpu'):
         super().__init__()
         self.token_embedding_table = nn.Embedding(vocab_size, n_embd)

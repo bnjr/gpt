@@ -72,21 +72,34 @@ def load_models():
         models['gpt'] = m
 
 @app.get("/generate")
-def generate(model_name: str, length: int = 200):
+def generate(model_name: str, length: int = 200, prompt: str = ""):
     if model_name not in models:
         return {"error": f"Model '{model_name}' not found. Available: {list(models.keys())}"}
     
     m = models[model_name]
     m.eval()
     
-    with torch.no_grad():
+    # Process prompt: encode only characters that exist in our vocabulary
+    if prompt:
+        context_ids = [stoi[c] for c in prompt if c in stoi]
+        if not context_ids:
+            # If no characters matched, fall back to zeros
+            context = torch.zeros((1, 1), dtype=torch.long, device=device)
+        else:
+            context = torch.tensor([context_ids], dtype=torch.long, device=device)
+    else:
         context = torch.zeros((1, 1), dtype=torch.long, device=device)
+    
+    with torch.no_grad():
         gen_ids = m.generate(context, max_new_tokens=length)[0].tolist()
         return {"text": decode(gen_ids)}
 
 @app.get("/models")
 def get_available_models():
-    return list(models.keys())
+    return [
+        {"id": name, **model.get_metadata()}
+        for name, model in models.items()
+    ]
 
 if __name__ == "__main__":
     import uvicorn

@@ -7,6 +7,7 @@ function App() {
   const [results, setResults] = useState({});
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [prompt, setPrompt] = useState("ROMEO:\n");
 
   useEffect(() => {
     fetch(`${API_BASE}/models`)
@@ -22,14 +23,14 @@ function App() {
     setLoading(true);
     setError(null);
     const newResults = { ...results };
-    
+
     try {
       const promises = models.map(async (m) => {
-        const response = await fetch(`${API_BASE}/generate?model_name=${m}&length=300`);
+        const response = await fetch(`${API_BASE}/generate?model_name=${m.id}&length=300&prompt=${encodeURIComponent(prompt)}`);
         const data = await response.json();
-        newResults[m] = data.text;
+        newResults[m.id] = data.text;
       });
-      
+
       await Promise.all(promises);
       setResults(newResults);
     } catch (err) {
@@ -37,18 +38,6 @@ function App() {
     } finally {
       setLoading(false);
     }
-  };
-
-  const modelDisplayNames = {
-    'bigram': 'Bigram Baseline',
-    'attention': 'Self-Attention (1 Head)',
-    'gpt': 'Full GPT (10.8M Params)'
-  };
-
-  const modelDescriptions = {
-    'bigram': 'Uses a simple lookup table. Can only see the current character.',
-    'attention': 'Introduces communication between characters using 1 Head.',
-    'gpt': 'The full transformer block stack with Multi-Head Attention and depth.'
   };
 
   return (
@@ -61,6 +50,16 @@ function App() {
       {error && <div style={{ color: '#ef4444', textAlign: 'center', marginBottom: '1rem' }}>{error}</div>}
 
       <div className="controls">
+        <div className="input-group">
+          <label htmlFor="context-input">Initial Context (Prompt):</label>
+          <textarea
+            id="context-input"
+            value={prompt}
+            onChange={(e) => setPrompt(e.target.value)}
+            placeholder="Enter starting text for models..."
+            rows={3}
+          />
+        </div>
         <button onClick={generateAll} disabled={loading || models.length === 0}>
           {loading ? 'Generative Magic in Progress...' : 'Generate Shakespeare Side-by-Side'}
         </button>
@@ -68,16 +67,16 @@ function App() {
 
       <div className="comparison-grid">
         {models.map((m) => (
-          <div key={m} className="model-card">
+          <div key={m.id} className="model-card">
             <div className="model-header">
-              <span className="model-name">{modelDisplayNames[m] || m}</span>
+              <span className="model-name">{m.display_name}</span>
               <span className="model-badge">
-                {m === 'gpt' ? 'Final' : m === 'bigram' ? 'Base' : 'Step'}
+                {m.badge}
               </span>
             </div>
-            <p style={{ fontSize: '0.85rem', color: '#94a3b8' }}>{modelDescriptions[m]}</p>
+            <p style={{ fontSize: '0.85rem', color: '#94a3b8' }}>{m.description}</p>
             <div className="output-area">
-              {results[m] || (loading ? 'Working...' : 'Click button to generate...')}
+              {results[m.id] || (loading ? 'Working...' : 'Click button to generate...')}
             </div>
           </div>
         ))}
