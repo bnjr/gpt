@@ -22,9 +22,9 @@ build/
 .DS_Store
 
 # Data/Models (specific to this project)
-data/
-models/
-iterations/
+/data/
+/models/
+/iterations/
 *.pt
 *.pth
 *.bin
