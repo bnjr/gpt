@@ -1,16 +1,34 @@
-# React + Vite
+# GPT Evolution - Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This is the React-based frontend for the GPT Evolution project, built with [Vite](https://vite.dev/). It provides an interactive interface for generating text from various iterations of GPT models and comparing their outputs.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Model Selection**: Choose from multiple GPT model iterations (Bigram, Attention, Multi-Head, etc.).
+- **Text Generation**: Input a prompt and generate text in real-time.
+- **Multiselect Comparison**: Select several models at once to compare their generation quality side-by-side.
+- **Dynamic Metadata**: Fetches model descriptions and display names directly from the backend.
 
-## React Compiler
+## Setup and Running
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1.  **Install Dependencies**:
+    ```bash
+    npm install
+    ```
 
-## Expanding the ESLint configuration
+2.  **Start Development Server**:
+    ```bash
+    npm run dev
+    ```
+    The UI will be accessible at `http://localhost:5173`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Configuration
+
+The frontend is configured to communicate with the FastAPI backend at `http://localhost:8000`. Ensure the backend server is running for the frontend to function correctly.
+
+## Technologies Used
+
+- **React**: UI library.
+- **Vite**: Fast build tool and dev server.
+- **Fetch API**: For backend communication.
+- **CSS**: Custom styling for a clean, modern look.
